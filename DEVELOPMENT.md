@@ -58,13 +58,13 @@ For a fresh toolbox/home, install Fedora's `rustup` package, which supplies `/us
 
 ## Upstream dependency pin
 
-Pinned and compiled libcosmic revision:
+`Cargo.lock` pins the libcosmic revision used by the COSMIC Epoch 1.12 applets and panel:
 
-`95236a944bfd51c63a2fc65fe50a592c47168d40`
+`be7937d5c2495d002311709d0e68c3f8f845265a`
 
-Source: <https://github.com/pop-os/libcosmic/commit/95236a944bfd51c63a2fc65fe50a592c47168d40>
+Source: <https://github.com/pop-os/libcosmic/commit/be7937d5c2495d002311709d0e68c3f8f845265a>
 
-The frontend enables `wayland`, `tokio`, `a11y`, `single-instance`, and `multi-window`, without the default COSMIC configuration-service feature. The panel indicator uses `ksni` 0.3.7 and the StatusNotifierItem/D-BusMenu protocols, not a COSMIC-only applet. `Cargo.lock` retains transitive Git revisions. Private Weston checks prove native rendering without COSMIC services, not accessibility or compatibility with every compositor. No toolkit source fork or upstream submission was made.
+The frontend enables `wayland`, `tokio`, `a11y`, and `single-instance`, without the default COSMIC configuration-service feature. The indicator is a native Wayland panel applet. It uses libcosmic widgets and Wayland popup support without linking to the upstream panel configuration crates. The mixer window remains a separate Wayland client, and the engine stays independent of both. Use `--locked` to keep the toolkit and its transitive Git revisions on the checked versions.
 
 ## OMP, RTK, and agent skills
 
@@ -122,7 +122,7 @@ This standalone harness proves native DSP behavior. The separate backend harness
 
 ## Cosmos Virtual Mic
 
-Cosmos Virtual Mic has one selected microphone, one effects chain, and one public virtual microphone. The gray channel-1 card is the entire visible window, not a card inside a toolkit shell. Mixer, routing, device-management, and panel-indicator interfaces are removed. The remote `full-mixer` branch preserves the previous full application at `7a5d2ad`. Continued development uses `development`; reviewed releases use `main`.
+Cosmos Virtual Mic has one selected microphone, one effects chain, and one public virtual microphone. The gray channel-1 card is the entire visible window, not a card inside a toolkit shell. The optional panel indicator controls the window separately. The remote `full-mixer` branch preserves the previous full application at `7a5d2ad`. Continued development uses `development`; reviewed releases use `main`.
 
 The workspace contains `cosmos-control` (toolkit-independent model and protocol), `cosmos-engine` (native audio engine), and `cosmos-virtual-mic` (libcosmic frontend). The engine package builds the `cosmos-virtual-mic-engine` executable.
 
@@ -140,13 +140,15 @@ Use a Wayland session for the frontend. `--standalone` is for source testing: St
 
 A normal installed launch uses `cosmos-virtual-mic.service` and one frontend instance. Start starts the user service. Stop saves through the control socket before it stops the engine and service. Service operations run on a worker, not the GUI event loop. Explicit `--socket`, `--remote`, or `--config` options also select direct control, not the installed service.
 
+The panel runs the same binary with `--applet`. The applet requests an activation token to open or restore the window. It uses the window's existing session D-Bus interface to request minimization, with no engine control access. When testing panel registration, use a private COSMIC session and stage both desktop entries; do not install or start the real user service for an isolated test.
+
 Do not use an ordinary development launch for fault injection: without an explicit remote it connects to the desktop PipeWire instance. Automated audio checks use private servers and synthetic sources.
 
 ### Microphone window
 
-The card uses the original **286 × 760 logical-pixel** size. Start/Stop and Close are inside its top row. Drag the empty space between those buttons to move the window. There is no outer header bar, frosted wrapper, status area, or footer. Errors and save-recovery controls stay inside the card; audio controls and effect dialogs scroll when necessary.
+The card opens at **336 × 840 logical pixels**. Drag the empty space in the top row to move the window. Drag an edge or corner to resize it. There is no outer header bar, frosted wrapper, status area, or footer. Audio controls and effect dialogs scroll when they do not fit.
 
-The window is deliberately fixed-size. It sends equal Wayland minimum and maximum sizes, and disables resizing. COSMIC's [fixed-size window classification](https://github.com/pop-os/cosmic-comp/blob/9feaa865/src/shell/layout/mod.rs#L46-L54) uses these limits to select floating placement. No compositor configuration or desktop rule is changed. The actual limits and geometry were observed in a private Wayland trace; placement on the workstation's COSMIC session still needs the owner's check.
+The window has a minimum size of **286 × 360 logical pixels**. A generous **4096 × 4096** maximum prevents COSMIC from reducing the initial floating size to two thirds of the display area. The compositor can still reduce the size to fit the display or tile the window. The app does not change compositor settings.
 
 
 - Start the engine to load its settings. Audio controls are not shown before the first profile loads, so early edits cannot be replaced by that profile.

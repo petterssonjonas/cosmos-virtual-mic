@@ -8,5 +8,7 @@ license.workspace = true
 
 [dependencies]
 cosmos-control = { path = "../control" }
-libcosmic = { git = "https://github.com/pop-os/libcosmic", rev = "95236a944bfd51c63a2fc65fe50a592c47168d40", default-features = false, features = ["wayland", "tokio", "a11y", "single-instance", "multi-window"] }
-tokio = { version = "1", features = ["rt", "time", "sync", "macros"] }
+libc.workspace = true
+libcosmic = { git = "https://github.com/pop-os/libcosmic", default-features = false, features = ["wayland", "tokio", "a11y", "single-instance"] }
+tokio = { version = "1", features = ["rt", "time", "sync", "macros", "process"] }
+zbus = { version = "6", default-features = false, features = ["tokio"] }

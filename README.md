@@ -13,12 +13,13 @@ The screenshot shows the actual app with synthetic audio. It does not show a liv
 - Input and output meters, saved settings, and a system-visible virtual microphone name.
 - A separate background engine. Closing the window saves settings and leaves the engine running.
 - A systemd **user** service. Start and stop the engine from the window; login startup is opt-in.
+- An optional COSMIC panel indicator. Open, restore, or minimize the mixer without interrupting audio.
 
 The app does not change your default audio devices, hardware names, or sound-card profiles. If the selected microphone is unavailable, it reports the fault and uses silence. It does not select another microphone or send unprocessed audio as a fallback.
 
 ## Requirements
 
-Release binaries target **Linux x86_64**, with **glibc 2.44 or later**. They use Wayland, PipeWire with native LV2 filter hosting, LSP LV2 plugins, and a systemd user manager. They do not require the COSMIC desktop or a tray extension.
+Release binaries target **Linux x86_64**, with **glibc 2.44 or later**. They use Wayland, PipeWire with native LV2 filter hosting, LSP LV2 plugins, and a systemd user manager. The mixer window does not require COSMIC. The optional indicator uses the native COSMIC panel on Epoch 1.12.
 
 **Toolbox is not required** to install, run, or compile the app. It is used only for the maintainer's development environment and the Fedora build environment in GitHub CI/CD.
 
@@ -56,7 +57,7 @@ curl -fsSL https://github.com/petterssonjonas/cosmos-virtual-mic/releases/downlo
 
 The script verifies the downloaded archive against that release's SHA-256 manifest before it runs the bundle installer. Checksums detect damaged downloads; they are not an independent signature if the release account is compromised.
 
-The installer puts both executables in `~/.local/bin`, adds the app launcher and icon, and installs `cosmos-virtual-mic.service` under `${XDG_CONFIG_HOME:-~/.config}/systemd/user`. It checks that both executables can run before it replaces an existing installation. Updates save and stop the matching engine first. Saved microphone settings and unrelated files remain in place.
+The installer puts both executables in `~/.local/bin`, adds the app launcher, panel applet entry, and icon, and installs `cosmos-virtual-mic.service` under `${XDG_CONFIG_HOME:-~/.config}/systemd/user`. It checks that both executables can run before it replaces an existing installation. Updates save and stop the matching engine first. Saved microphone settings and unrelated files remain in place.
 
 A fresh install does **not** enable login startup. To enable it explicitly:
 
@@ -90,7 +91,7 @@ tar -xzf cosmos-virtual-mic-0.2.0-linux-x86_64.tar.gz -C cosmos-virtual-mic-0.2.
 bash cosmos-virtual-mic-0.2.0/install.sh install
 ```
 
-The RPM and DEB install executables system-wide in `/usr/bin`, plus a systemd user unit, launcher, icon, and licence notices. They do not start the engine or enable login startup. Do not combine a native package with a per-user installation: both provide the same service name. Remove the old installation before changing installation methods.
+The RPM and DEB install executables system-wide in `/usr/bin`, plus a systemd user unit, launcher, panel applet entry, icon, and licence notices. They do not start the engine or enable login startup. Do not combine a native package with a per-user installation: both provide the same service name. Remove the old installation before changing installation methods.
 
 ## Use the app
 
@@ -100,7 +101,21 @@ The RPM and DEB install executables system-wide in `/usr/bin`, plus a systemd us
 4. Select the virtual microphone in the app that records your voice.
 5. Use **Close** to save and close only the window. Use **Stop engine** to save and stop audio processing.
 
+Drag an edge or corner to resize the window. The controls scroll when they do not fit.
+
 Settings are stored in `${XDG_CONFIG_HOME:-~/.config}/cosmos-virtual-mic/profile.json`. The engine and frontend must come from the same release. Old multi-channel mixer profiles are not imported or truncated.
+
+### COSMIC panel indicator
+
+![Native COSMIC panel menu with Open mixer and Minimize mixer controls](docs/images/cosmic-panel-indicator.png)
+
+The panel indicator is not in the `v0.2` release. Use an installation that includes the applet.
+
+1. In **COSMIC Settings**, open **Desktop → Panel → Applets**. For a dock icon, use **Desktop → Dock → Applets** instead.
+2. Select **Add applet**, then add **Cosmos Virtual Mic Indicator**.
+3. Select the microphone icon. **Open mixer** opens or restores the window. **Minimize mixer** hides the window without closing it.
+
+Adding or removing the applet does not start or stop audio. Use **Start engine** and **Stop engine** in the mixer window. The indicator controls the installed, single-instance mixer, not a separate `--standalone` window. After an update, restart the applet or sign out and back in to load the new applet code.
 
 ## Service control
 

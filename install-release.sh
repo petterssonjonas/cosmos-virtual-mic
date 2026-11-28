@@ -74,6 +74,7 @@ cosmos_install_release() (
               data/io.github.petterssonjonas.CosmosVirtualMic.svg
               THIRD-PARTY-NOTICES.txt dependency-inventory.json BUILD-PROVENANCE.json
               RUNTIME-REQUIREMENTS.txt)
+    applet=data/io.github.petterssonjonas.CosmosVirtualMicApplet.desktop
     declare -A seen=()
     licenses=0
     for i in "${!members[@]}"; do
@@ -85,7 +86,10 @@ cosmos_install_release() (
             if [[ $member =~ ^LICENSES/[0-9a-f]{64}\.txt$ ]]; then
                 licenses=$((licenses + 1))
             else
-                [[ $member =~ ^[A-Za-z0-9_./-]+$ && " ${required[*]} " == *" $member "* ]] || fail "Unexpected archive member: $member"
+                # Older archives do not contain the applet. Their own installer handles them.
+                [[ $member =~ ^[A-Za-z0-9_./-]+$ &&
+                    ( " ${required[*]} " == *" $member "* || $member == "$applet" ) ]] ||
+                    fail "Unexpected archive member: $member"
             fi
         fi
         # Only allowlisted names can reach an associative-array subscript.

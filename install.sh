@@ -23,8 +23,9 @@ unit=$app.service
 bin=$HOME/.local/bin
 paths=("$bin/$app" "$bin/cosmos-virtual-mic-engine" "$config/systemd/user/$unit"
        "$data/applications/$id.desktop" "$data/icons/hicolor/scalable/apps/$id.svg" "$data/$app/install.sh"
-       "$data/$app/LICENSE" "$data/$app/THIRD-PARTY-NOTICES.txt")
-sources=("$app" cosmos-virtual-mic-engine unit desktop "data/$id.svg" install.sh LICENSE THIRD-PARTY-NOTICES.txt)
+       "$data/$app/LICENSE" "$data/$app/THIRD-PARTY-NOTICES.txt"
+       "$data/applications/${id}Applet.desktop")
+sources=("$app" cosmos-virtual-mic-engine unit desktop "data/$id.svg" install.sh LICENSE THIRD-PARTY-NOTICES.txt applet)
 ctl() { timeout 25 systemctl --user --no-pager --no-ask-password "$@"; }
 exec 9>"$XDG_RUNTIME_DIR/$app-install.lock"
 flock -n 9 || fail 'Another installer is running.'
@@ -82,6 +83,9 @@ if [[ $action == install ]]; then
     value="/usr/bin/env $(quote_desktop "--chdir=$bin") $(quote_desktop "XDG_CONFIG_HOME=$config") $(quote_desktop "XDG_DATA_HOME=$data") ./$app"
     text=${text//@EXEC@/"$value"}
     printf '%s\n' "${text//@ICON@/"$id"}" >"$stage/desktop"
+    text=$(<"$stage/data/${id}Applet.desktop")
+    text=${text//@EXEC@/"$value"}
+    printf '%s\n' "${text//@ICON@/"$id"}" >"$stage/applet"
     for source in "${sources[@]}"; do
         [[ -f $stage/$source ]] || fail "Bundle is missing $source."
     done

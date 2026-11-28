@@ -181,6 +181,7 @@ def main():
         # stdin execution must not depend on BASH_SOURCE or the current directory.
         f.download(pipe=True)
         f.same_pair('old')
+        assert f.applet.is_file()
         assert f.urls() == [BASE + '/latest', BASE + '/download/v0.2/SHA256SUMS',
                             BASE + '/download/v0.2/' + f.asset.name]
         assert f.status() == {'persistent': False, 'runtime': False, 'running': False}
@@ -232,6 +233,7 @@ def main():
 
         # A matching release checksum does not authorize unsafe tar member types/names.
         cases = [([regular('../outside')], ()),
+                 ([regular(f'data/{f.applet.name}.extra')], ()),
                  ([regular(str(f.root / 'absolute-escape'))], ()),
                  ([regular('data/../../outside')], ()),
                  ([regular('unexpected-file')], ()),

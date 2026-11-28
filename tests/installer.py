@@ -37,7 +37,8 @@ int main(int argc, char **argv) {
     if (argc > 1 && !strcmp(argv[1], "--help")) return 0;
     FILE *out = fopen(getenv("GUI_OUTPUT"), "wb");
     if (!out) return 91;
-    fprintf(out, "%s\n%s\n", getenv("XDG_CONFIG_HOME"), getenv("XDG_DATA_HOME"));
+    fprintf(out, "%s\n%s\n%s\n", getenv("XDG_CONFIG_HOME"), getenv("XDG_DATA_HOME"),
+            argc > 1 ? argv[1] : "");
     fclose(out);
     return 0;
 }
@@ -149,6 +150,10 @@ exec /usr/bin/install "$@"
     def desktop(self):
         return self.data / 'applications' / (APP_ID + '.desktop')
 
+    @property
+    def applet(self):
+        return self.desktop.with_name(APP_ID + 'Applet.desktop')
+
     def version(self, version):
         for name in ('cosmos-virtual-mic-engine', APP):
             shutil.copy2(self.executables[version], self.bundle / name)
@@ -196,14 +201,17 @@ def main():
                                                'SYSTEMD_USER_GENERATOR_PATH': '/dev/null'},
                                   capture_output=True, text=True)
         assert verified.returncode == 0, (verified.stdout, verified.stderr)
-        subprocess.run(['gio', 'launch', str(f.desktop)], check=True, capture_output=True,
-                       env=f.env | {'XDG_CONFIG_HOME': '/wrong', 'XDG_DATA_HOME': '/wrong'})
         output = f.root / 'gui-output'
-        for _ in range(100):
-            if output.exists():
-                break
-            time.sleep(.02)
-        assert output.read_text().splitlines() == [str(f.config), str(f.data)]
+        for entry, args in ((f.desktop, ''), (f.applet, '--applet')):
+            output.unlink(missing_ok=True)
+            subprocess.run(['gio', 'launch', str(entry)], check=True, capture_output=True,
+                           env=f.env | {'XDG_CONFIG_HOME': '/wrong', 'XDG_DATA_HOME': '/wrong'})
+            expected = f'{f.config}\n{f.data}\n{args}\n'
+            for _ in range(100):
+                if output.exists() and output.read_text() == expected:
+                    break
+                time.sleep(.02)
+            assert output.read_text() == expected
         f.run('install', extra={'XDG_CONFIG_HOME': str(f.config) + '/'})
         f.run('install', '--enable')
         active = {'persistent': True, 'runtime': False, 'running': True}
@@ -258,6 +266,7 @@ def main():
         f.same_pair('new')
         f.run('uninstall', installed=True)
         assert not f.unit.exists() and not f.desktop.exists()
+        assert not f.applet.exists()
         assert not (f.install / APP).exists() and not (f.install / 'cosmos-virtual-mic-engine').exists()
         assert not (f.data / APP / 'LICENSE').exists()
         assert not (f.data / APP / 'THIRD-PARTY-NOTICES.txt').exists()

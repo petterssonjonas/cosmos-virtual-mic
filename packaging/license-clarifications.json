@@ -216,87 +216,67 @@
         }
       ]
     },
-    "cosmic-config@1.0.0": [
-      {
-        "source": "git+https://github.com/pop-os/libcosmic?rev=95236a944bfd51c63a2fc65fe50a592c47168d40#95236a944bfd51c63a2fc65fe50a592c47168d40",
-        "manifest_sha256": "1ef24d07798ad72f99287b9aab069d6c1072342f1fcb73598e06de98506b242a",
-        "license": "MPL-2.0",
-        "texts": [
-          {
-            "path": "license-texts/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt",
-            "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
-            "source_url": "https://github.com/pop-os/libcosmic/blob/95236a944bfd51c63a2fc65fe50a592c47168d40/LICENSE"
-          }
-        ],
-        "lock_source": "git+https://github.com/pop-os/libcosmic?rev=95236a944bfd51c63a2fc65fe50a592c47168d40#95236a944bfd51c63a2fc65fe50a592c47168d40"
-      },
-      {
-        "source": "git+https://github.com/pop-os/libcosmic#95236a944bfd51c63a2fc65fe50a592c47168d40",
-        "manifest_sha256": "1ef24d07798ad72f99287b9aab069d6c1072342f1fcb73598e06de98506b242a",
-        "license": "MPL-2.0",
-        "texts": [
-          {
-            "path": "license-texts/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt",
-            "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
-            "source_url": "https://github.com/pop-os/libcosmic/blob/95236a944bfd51c63a2fc65fe50a592c47168d40/LICENSE"
-          }
-        ],
-        "lock_source": "git+https://github.com/pop-os/libcosmic#95236a944bfd51c63a2fc65fe50a592c47168d40"
-      }
-    ],
-    "cosmic-config-derive@1.0.0": [
-      {
-        "source": "git+https://github.com/pop-os/libcosmic?rev=95236a944bfd51c63a2fc65fe50a592c47168d40#95236a944bfd51c63a2fc65fe50a592c47168d40",
-        "manifest_sha256": "9243e3c1bf1955a0268b70d18aa8a2111362a52baba42f106952c9767ea9ef43",
-        "license": "MPL-2.0",
-        "texts": [
-          {
-            "path": "license-texts/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt",
-            "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
-            "source_url": "https://github.com/pop-os/libcosmic/blob/95236a944bfd51c63a2fc65fe50a592c47168d40/LICENSE"
-          }
-        ],
-        "lock_source": "git+https://github.com/pop-os/libcosmic?rev=95236a944bfd51c63a2fc65fe50a592c47168d40#95236a944bfd51c63a2fc65fe50a592c47168d40"
-      },
-      {
-        "source": "git+https://github.com/pop-os/libcosmic#95236a944bfd51c63a2fc65fe50a592c47168d40",
-        "manifest_sha256": "9243e3c1bf1955a0268b70d18aa8a2111362a52baba42f106952c9767ea9ef43",
-        "license": "MPL-2.0",
-        "texts": [
-          {
-            "path": "license-texts/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt",
-            "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
-            "source_url": "https://github.com/pop-os/libcosmic/blob/95236a944bfd51c63a2fc65fe50a592c47168d40/LICENSE"
-          }
-        ],
-        "lock_source": "git+https://github.com/pop-os/libcosmic#95236a944bfd51c63a2fc65fe50a592c47168d40"
-      }
-    ],
-    "cosmic-settings-daemon@0.1.0": {
-      "source": "git+https://github.com/pop-os/dbus-settings-bindings#85502fb865695a15261a80dea0eef38a8c23e349",
-      "manifest_sha256": "4b8943330a5fd3239f0e161717284733256baea7e80451fcd458ffec4e75b5e7",
-      "license": "MPL-2.0",
+    "taffy@0.15.1": {
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "manifest_sha256": "c91cd472afe6bc2f93e99bd51cc461b59af11e1b7a618e6c401a3eafe4955747",
       "texts": [
         {
-          "path": "license-texts/e368885fd6ab4d78863ed9a0daac8a16b40a55c58395a9061f7c36b52a30536d.txt",
-          "sha256": "e368885fd6ab4d78863ed9a0daac8a16b40a55c58395a9061f7c36b52a30536d",
-          "source_url": "https://github.com/pop-os/dbus-settings-bindings/blob/85502fb865695a15261a80dea0eef38a8c23e349/LICENSE.md"
+          "path": "license-texts/f97daf1a0124413dccf399a4e6626b4b74acd05282f80b6d64ac82225650b77a.txt",
+          "sha256": "f97daf1a0124413dccf399a4e6626b4b74acd05282f80b6d64ac82225650b77a",
+          "source_url": "https://github.com/DioxusLabs/taffy/blob/0064bd54cbe38bf1d8bcd6ec6ab0704d45fb048a/LICENSE"
         }
-      ],
-      "lock_source": "git+https://github.com/pop-os/dbus-settings-bindings#85502fb865695a15261a80dea0eef38a8c23e349"
+      ]
     },
-    "cosmic-theme@1.0.0": {
-      "source": "git+https://github.com/pop-os/libcosmic?rev=95236a944bfd51c63a2fc65fe50a592c47168d40#95236a944bfd51c63a2fc65fe50a592c47168d40",
-      "manifest_sha256": "77831fe57b5f3480c7f4b93b3f4570c7e16dab606cfff2a404ad4c154183126b",
+    "cosmic-config@1.0.0": {
+      "source": "git+https://github.com/pop-os/libcosmic#be7937d5c2495d002311709d0e68c3f8f845265a",
+      "manifest_sha256": "e0bcce0e14860f01654ff50b9141ed2ac2704edf66ebc756b25146a8e9b7dda0",
       "license": "MPL-2.0",
       "texts": [
         {
           "path": "license-texts/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt",
           "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
-          "source_url": "https://github.com/pop-os/libcosmic/blob/95236a944bfd51c63a2fc65fe50a592c47168d40/LICENSE"
+          "source_url": "https://github.com/pop-os/libcosmic/blob/be7937d5c2495d002311709d0e68c3f8f845265a/LICENSE"
         }
       ],
-      "lock_source": "git+https://github.com/pop-os/libcosmic?rev=95236a944bfd51c63a2fc65fe50a592c47168d40#95236a944bfd51c63a2fc65fe50a592c47168d40"
+      "lock_source": "git+https://github.com/pop-os/libcosmic#be7937d5c2495d002311709d0e68c3f8f845265a"
+    },
+    "cosmic-config-derive@1.0.0": {
+      "source": "git+https://github.com/pop-os/libcosmic#be7937d5c2495d002311709d0e68c3f8f845265a",
+      "manifest_sha256": "17d1fb21c8d0a02667009a2107981037d784d98ab5b60378179f2eca9fae98b4",
+      "license": "MPL-2.0",
+      "texts": [
+        {
+          "path": "license-texts/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt",
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+          "source_url": "https://github.com/pop-os/libcosmic/blob/be7937d5c2495d002311709d0e68c3f8f845265a/LICENSE"
+        }
+      ],
+      "lock_source": "git+https://github.com/pop-os/libcosmic#be7937d5c2495d002311709d0e68c3f8f845265a"
+    },
+    "cosmic-settings-daemon-zbus@1.0.0": {
+      "source": "git+https://github.com/pop-os/dbus-settings-bindings#6ccc9fbf034220f0142bc907a7d7513b49aba0e1",
+      "manifest_sha256": "563f3acacde27352f721171b79a22d97889cf22d8a83fbef60ed1d1b54bdc423",
+      "texts": [
+        {
+          "path": "license-texts/e368885fd6ab4d78863ed9a0daac8a16b40a55c58395a9061f7c36b52a30536d.txt",
+          "sha256": "e368885fd6ab4d78863ed9a0daac8a16b40a55c58395a9061f7c36b52a30536d",
+          "source_url": "https://github.com/pop-os/dbus-settings-bindings/blob/6ccc9fbf034220f0142bc907a7d7513b49aba0e1/LICENSE.md"
+        }
+      ],
+      "lock_source": "git+https://github.com/pop-os/dbus-settings-bindings#6ccc9fbf034220f0142bc907a7d7513b49aba0e1"
+    },
+    "cosmic-theme@1.0.0": {
+      "source": "git+https://github.com/pop-os/libcosmic#be7937d5c2495d002311709d0e68c3f8f845265a",
+      "manifest_sha256": "387f25890f31d13c483b5b17cc3da7b09062b0175e129ab485ac1c32e2495427",
+      "license": "MPL-2.0",
+      "texts": [
+        {
+          "path": "license-texts/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt",
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+          "source_url": "https://github.com/pop-os/libcosmic/blob/be7937d5c2495d002311709d0e68c3f8f845265a/LICENSE"
+        }
+      ],
+      "lock_source": "git+https://github.com/pop-os/libcosmic#be7937d5c2495d002311709d0e68c3f8f845265a"
     },
     "dnd@0.1.0": {
       "source": "git+https://github.com/pop-os/window_clipboard.git?tag=sctk-0.20#f68595ee0e62fbd6589f4709b5aaa5c3c7ea5f6c",
@@ -312,30 +292,30 @@
       "lock_source": "git+https://github.com/pop-os/window_clipboard.git?tag=sctk-0.20#f68595ee0e62fbd6589f4709b5aaa5c3c7ea5f6c"
     },
     "iced_accessibility@0.1.0": {
-      "source": "git+https://github.com/pop-os/libcosmic?rev=95236a944bfd51c63a2fc65fe50a592c47168d40#95236a944bfd51c63a2fc65fe50a592c47168d40",
+      "source": "git+https://github.com/pop-os/libcosmic#be7937d5c2495d002311709d0e68c3f8f845265a",
       "manifest_sha256": "33e8dbd6552da7eba822df923cf30fa3a3f5dfbf7c9e4a2632c1569a4ca46872",
       "license": "MIT",
       "texts": [
         {
           "path": "license-texts/fc9086ba4eba4b77e4c603906362742bc3715ffa2c7810c6074fe7780d3a0398.txt",
           "sha256": "fc9086ba4eba4b77e4c603906362742bc3715ffa2c7810c6074fe7780d3a0398",
-          "source_url": "https://github.com/pop-os/iced/blob/229186b5180b6217d93866c912e6373ac378b231/LICENSE"
+          "source_url": "https://github.com/pop-os/iced/blob/115018bfb53b32dd0088a4b948231f636b8f5f99/LICENSE"
         }
       ],
-      "lock_source": "git+https://github.com/pop-os/libcosmic?rev=95236a944bfd51c63a2fc65fe50a592c47168d40#95236a944bfd51c63a2fc65fe50a592c47168d40"
+      "lock_source": "git+https://github.com/pop-os/libcosmic#be7937d5c2495d002311709d0e68c3f8f845265a"
     },
     "libcosmic@1.0.0": {
-      "source": "git+https://github.com/pop-os/libcosmic?rev=95236a944bfd51c63a2fc65fe50a592c47168d40#95236a944bfd51c63a2fc65fe50a592c47168d40",
-      "manifest_sha256": "cbd7dcf952561022cf81d4a6226caf4ad0e39964cf1a8605c8b4181ef2df18e4",
+      "source": "git+https://github.com/pop-os/libcosmic#be7937d5c2495d002311709d0e68c3f8f845265a",
+      "manifest_sha256": "fe5d71d6981ef546ec30a533899ec4bdc72e94ff869ba67435277a955ca72088",
       "license": "MPL-2.0",
       "texts": [
         {
           "path": "license-texts/1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5.txt",
           "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
-          "source_url": "https://github.com/pop-os/libcosmic/blob/95236a944bfd51c63a2fc65fe50a592c47168d40/LICENSE"
+          "source_url": "https://github.com/pop-os/libcosmic/blob/be7937d5c2495d002311709d0e68c3f8f845265a/LICENSE"
         }
       ],
-      "lock_source": "git+https://github.com/pop-os/libcosmic?rev=95236a944bfd51c63a2fc65fe50a592c47168d40#95236a944bfd51c63a2fc65fe50a592c47168d40"
+      "lock_source": "git+https://github.com/pop-os/libcosmic#be7937d5c2495d002311709d0e68c3f8f845265a"
     },
     "mime@0.1.0": {
       "source": "git+https://github.com/pop-os/window_clipboard.git?tag=sctk-0.20#f68595ee0e62fbd6589f4709b5aaa5c3c7ea5f6c",

@@ -18,6 +18,7 @@ from licenses import TARGET, audit
 ROOT = Path(__file__).resolve().parent.parent
 APP = "cosmos-virtual-mic"
 ID = "io.github.petterssonjonas.CosmosVirtualMic"
+DESKTOP_ENTRIES = (f"{ID}.desktop", f"{ID}Applet.desktop")
 BINARIES = (APP, APP + "-engine")
 IMAGE = "registry.fedoraproject.org/fedora-toolbox@sha256:bb687ae7bbfc8b957b1ac04bb0fd92f8e443c657220e863cfdf76a692342d663"
 # Explicit native dependencies include dlopen-loaded Wayland/EGL and the LV2 host.
@@ -145,12 +146,16 @@ def stage_system(bundle, stage):
     destination = stage / "usr/lib/systemd/user" / f"{APP}.service"
     destination.parent.mkdir(parents=True)
     destination.write_text(unit)
-    desktop = (bundle / "data" / f"{ID}.desktop").read_text()
-    desktop = desktop.replace("# Managed by the Cosmos Virtual Mic per-user installer.\n", "")
-    desktop = desktop.replace("@EXEC@", "/usr/bin/cosmos-virtual-mic").replace("@ICON@", ID)
-    destination = stage / "usr/share/applications" / f"{ID}.desktop"
-    destination.parent.mkdir(parents=True)
-    destination.write_text(desktop)
+    for name in DESKTOP_ENTRIES:
+        desktop = (bundle / "data" / name).read_text()
+        desktop = desktop.replace("# Managed by the Cosmos Virtual Mic per-user installer.\n", "")
+        desktop = desktop.replace("@EXEC@", f"/usr/bin/{APP}").replace("@ICON@", ID)
+        destination = stage / "usr/share/applications" / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(desktop)
+        run("desktop-file-validate", destination)
+        if re.search(r"@[A-Z_]+@", desktop):
+            raise ValueError(f"Unresolved desktop template: {name}")
     copy_file(bundle / "data" / f"{ID}.svg", stage / "usr/share/icons/hicolor/scalable/apps" / f"{ID}.svg")
     license_dir = stage / "usr/share/licenses" / APP
     for name in ("LICENSE", "THIRD-PARTY-NOTICES.txt", "dependency-inventory.json"):
@@ -161,10 +166,8 @@ def stage_system(bundle, stage):
     (stage / "usr/share/doc" / APP / "copyright").write_text(
         f"Cosmos Virtual Mic\nSource: https://github.com/petterssonjonas/cosmos-virtual-mic\n\n"
         + (bundle / "LICENSE").read_text() + "\n" + (bundle / "THIRD-PARTY-NOTICES.txt").read_text())
-    for text in (unit, desktop):
-        if re.search(r"@[A-Z_]+@", text):
-            raise ValueError("Unresolved package template")
-    run("desktop-file-validate", stage / "usr/share/applications" / f"{ID}.desktop")
+    if re.search(r"@[A-Z_]+@", unit):
+        raise ValueError("Unresolved unit template")
     # Verify in a disposable root so executable checks see the packaged engine,
     # not an unrelated host installation. Core target units come from the builder.
     with tempfile.TemporaryDirectory(prefix="cosmos-unit-verify-") as temporary:
@@ -215,7 +218,7 @@ def build():
             copy_file(source, bundle / binary, 0o755)
         for name in ("LICENSE", "install.sh"):
             copy_file(ROOT / name, bundle / name, 0o755 if name.endswith(".sh") else 0o644)
-        for name in (f"{APP}.service", f"{ID}.desktop", f"{ID}.svg"):
+        for name in (f"{APP}.service", *DESKTOP_ENTRIES, f"{ID}.svg"):
             copy_file(ROOT / "data" / name, bundle / "data" / name)
         (bundle / "data/compatibility.conf").write_text("ARCH=x86_64\nGLIBC_MIN=2.44\n")
         (bundle / "RUNTIME-REQUIREMENTS.txt").write_text(RUNTIME)
@@ -292,6 +295,7 @@ cp -a {stage}/. %{{buildroot}}/
 /usr/bin/{APP}-engine
 /usr/lib/systemd/user/{APP}.service
 /usr/share/applications/{ID}.desktop
+/usr/share/applications/{ID}Applet.desktop
 /usr/share/icons/hicolor/scalable/apps/{ID}.svg
 %license /usr/share/licenses/{APP}
 %doc /usr/share/doc/{APP}

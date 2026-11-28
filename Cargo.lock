@@ -1124,7 +1124,7 @@ dependencies = [
 
 [[package]]
 name = "cosmos-control"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "libc",
  "serde",
@@ -1133,7 +1133,7 @@ dependencies = [
 
 [[package]]
 name = "cosmos-engine"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "cosmos-control",
  "libc",
@@ -1143,7 +1143,7 @@ dependencies = [
 
 [[package]]
 name = "cosmos-virtual-mic"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "cosmos-control",
  "libc",

@@ -51,8 +51,8 @@ bash install-release.sh
 To install a specific release:
 
 ```sh
-curl -fsSL https://github.com/petterssonjonas/cosmos-virtual-mic/releases/download/v0.2/install-release.sh \
-  | bash -s -- --version v0.2
+curl -fsSL https://github.com/petterssonjonas/cosmos-virtual-mic/releases/download/v0.3.0/install-release.sh \
+  | bash -s -- --version v0.3.0
 ```
 
 The script verifies the downloaded archive against that release's SHA-256 manifest before it runs the bundle installer. Checksums detect damaged downloads; they are not an independent signature if the release account is compromised.
@@ -80,15 +80,15 @@ Download an asset and `SHA256SUMS` from [Releases](https://github.com/pettersson
 
 ```sh
 # Fedora: use the RPM instead of the per-user installation.
-sudo dnf install ./cosmos-virtual-mic-0.2.0-1.x86_64.rpm
+sudo dnf install ./cosmos-virtual-mic-0.3.0-1.x86_64.rpm
 
 # A compatible Debian/Ubuntu system: use the DEB instead.
-sudo apt install ./cosmos-virtual-mic_0.2.0_amd64.deb
+sudo apt install ./cosmos-virtual-mic_0.3.0_amd64.deb
 
 # Or extract the binary bundle and run its per-user installer.
-mkdir cosmos-virtual-mic-0.2.0
-tar -xzf cosmos-virtual-mic-0.2.0-linux-x86_64.tar.gz -C cosmos-virtual-mic-0.2.0
-bash cosmos-virtual-mic-0.2.0/install.sh install
+mkdir cosmos-virtual-mic-0.3.0
+tar -xzf cosmos-virtual-mic-0.3.0-linux-x86_64.tar.gz -C cosmos-virtual-mic-0.3.0
+bash cosmos-virtual-mic-0.3.0/install.sh install
 ```
 
 The RPM and DEB install executables system-wide in `/usr/bin`, plus a systemd user unit, launcher, panel applet entry, icon, and licence notices. They do not start the engine or enable login startup. Do not combine a native package with a per-user installation: both provide the same service name. Remove the old installation before changing installation methods.
@@ -109,7 +109,7 @@ Settings are stored in `${XDG_CONFIG_HOME:-~/.config}/cosmos-virtual-mic/profile
 
 ![Native COSMIC panel menu with Open mixer and Minimize mixer controls](docs/images/cosmic-panel-indicator.png)
 
-The panel indicator is not in the `v0.2` release. Use an installation that includes the applet.
+The panel indicator is available starting with `v0.3.0`.
 
 1. In **COSMIC Settings**, open **Desktop → Panel → Applets**. For a dock icon, use **Desktop → Dock → Applets** instead.
 2. Select **Add applet**, then add **Cosmos Virtual Mic Indicator**.

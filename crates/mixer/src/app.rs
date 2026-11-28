@@ -34,6 +34,7 @@ pub enum Message {
     Confirm,
     ClosePopup,
     CloseRequested,
+    Minimize,
     DragWindow,
     Activate(Option<String>),
     Popup(Popup),
@@ -167,6 +168,13 @@ impl cosmic::Application for Mixer {
         ])
     }
     fn dbus_activation(&mut self, message: cosmic::dbus_activation::Message) -> Task<Message> {
+        if matches!(
+            message.msg,
+            cosmic::dbus_activation::Details::ActivateAction { ref action, .. }
+                if action == crate::indicator::MINIMIZE
+        ) {
+            return self.update(Message::Minimize);
+        }
         self.activate(message.activation_token.or(message.desktop_startup_id))
     }
     fn on_app_exit(&mut self) -> Option<Message> {
@@ -180,6 +188,13 @@ impl cosmic::Application for Mixer {
     fn update(&mut self, message: Message) -> Task<Message> {
         match message {
             Message::CloseRequested => self.begin_close(),
+            Message::Minimize => {
+                return self
+                    .core
+                    .main_window_id()
+                    .map(|id| iced::window::minimize(id, true))
+                    .unwrap_or_else(Task::none);
+            }
             Message::DragWindow => {
                 return self
                     .core

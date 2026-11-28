@@ -2,6 +2,7 @@
 mod app;
 mod color;
 mod connection;
+mod indicator;
 mod model;
 mod view;
 
@@ -13,7 +14,8 @@ use std::process::ExitCode;
 use cosmos_control::diagnostics::{self, Level, LogOptions};
 
 const USAGE: &str = "Cosmos Virtual Mic\n\
-Usage: cosmos-virtual-mic [--standalone] [--socket PATH] [--remote NAME] [--config PATH] [--log-level LEVEL] [--log-stdout]\n\n\
+Usage: cosmos-virtual-mic [--standalone] [--socket PATH] [--remote NAME] [--config PATH] [--log-level LEVEL] [--log-stdout]\n\
+       cosmos-virtual-mic --applet\n\n\
 LEVEL is error|warn|info|debug (default warn). Diagnostics use stderr unless\n\
 --log-stdout is explicitly selected. The installed engine service logs to the journal.\n\
 Use journalctl --user -u cosmos-virtual-mic.service -f to follow its logs.\n\
@@ -102,7 +104,19 @@ fn options_from(mut arguments: impl Iterator<Item = OsString>) -> io::Result<Opt
 }
 
 fn execute() -> Result<(), Box<dyn std::error::Error>> {
-    let Some(options) = options_from(std::env::args_os().skip(1))? else {
+    let mut arguments = std::env::args_os().skip(1).peekable();
+    if arguments
+        .peek()
+        .is_some_and(|argument| argument == "--applet")
+    {
+        arguments.next();
+        if arguments.next().is_some() {
+            return Err(cosmos_control::invalid("--applet does not take other options").into());
+        }
+        indicator::run(std::env::current_exe()?)?;
+        return Ok(());
+    }
+    let Some(options) = options_from(arguments)? else {
         return Ok(());
     };
     diagnostics::init(options.diagnostics, "cosmos-virtual-mic");

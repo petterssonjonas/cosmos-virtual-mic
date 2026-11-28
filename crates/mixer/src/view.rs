@@ -27,6 +27,10 @@ pub fn view(app: &Mixer) -> Element<'_, Message> {
             .on_press(Message::DragWindow)
             .interaction(cosmic::iced::mouse::Interaction::Grab)
             .into(),
+        button::icon(widget::icon::from_name("window-minimize-symbolic").symbolic(true))
+            .name("Minimize")
+            .on_press(Message::Minimize)
+            .into(),
         button::standard("Close")
             .on_press(Message::CloseRequested)
             .into(),

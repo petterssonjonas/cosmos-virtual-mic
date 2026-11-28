@@ -58,13 +58,13 @@ For a fresh toolbox/home, install Fedora's `rustup` package, which supplies `/us
 
 ## Upstream dependency pin
 
-Pinned and compiled libcosmic revision:
+`Cargo.lock` pins the libcosmic revision used by the COSMIC Epoch 1.12 applets and panel:
 
-`95236a944bfd51c63a2fc65fe50a592c47168d40`
+`be7937d5c2495d002311709d0e68c3f8f845265a`
 
-Source: <https://github.com/pop-os/libcosmic/commit/95236a944bfd51c63a2fc65fe50a592c47168d40>
+Source: <https://github.com/pop-os/libcosmic/commit/be7937d5c2495d002311709d0e68c3f8f845265a>
 
-The frontend enables `wayland`, `tokio`, `a11y`, `single-instance`, and `multi-window`, without the default COSMIC configuration-service feature. The panel indicator uses `ksni` 0.3.7 and the StatusNotifierItem/D-BusMenu protocols, not a COSMIC-only applet. `Cargo.lock` retains transitive Git revisions. Private Weston checks prove native rendering without COSMIC services, not accessibility or compatibility with every compositor. No toolkit source fork or upstream submission was made.
+The frontend enables `wayland`, `tokio`, `a11y`, and `single-instance`, without the default COSMIC configuration-service feature. The indicator is a native Wayland panel applet. It uses libcosmic widgets and Wayland popup support without linking to the upstream panel configuration crates. The mixer window remains a separate Wayland client, and the engine stays independent of both. Use `--locked` to keep the toolkit and its transitive Git revisions on the checked versions.
 
 ## OMP, RTK, and agent skills
 
@@ -139,6 +139,8 @@ cargo build --workspace --locked
 Use a Wayland session for the frontend. `--standalone` is for source testing: Start launches the sibling engine executable without systemd. Both executables must be in the same directory. Closing the frontend leaves that engine running; use Stop engine to stop it.
 
 A normal installed launch uses `cosmos-virtual-mic.service` and one frontend instance. Start starts the user service. Stop saves through the control socket before it stops the engine and service. Service operations run on a worker, not the GUI event loop. Explicit `--socket`, `--remote`, or `--config` options also select direct control, not the installed service.
+
+The panel runs the same binary with `--applet`. The applet requests an activation token to open or restore the window. It uses the window's existing session D-Bus interface to request minimization, with no engine control access. When testing panel registration, use a private COSMIC session and stage both desktop entries; do not install or start the real user service for an isolated test.
 
 Do not use an ordinary development launch for fault injection: without an explicit remote it connects to the desktop PipeWire instance. Automated audio checks use private servers and synthetic sources.
 

@@ -1,0 +1,13 @@
+# Managed by the Cosmos Virtual Mic per-user installer.
+[Desktop Entry]
+Type=Application
+Name=Cosmos Virtual Mic Indicator
+Comment=Open or minimize the Cosmos Virtual Mic mixer
+Exec=@EXEC@ --applet
+Icon=@ICON@
+Terminal=false
+NoDisplay=true
+StartupNotify=false
+Categories=AudioVideo;Audio;Mixer;
+X-HostWaylandDisplay=true
+X-CosmicApplet=true

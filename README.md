@@ -101,6 +101,8 @@ The RPM and DEB install executables system-wide in `/usr/bin`, plus a systemd us
 4. Select the virtual microphone in the app that records your voice.
 5. Use **Close** to save and close only the window. Use **Stop engine** to save and stop audio processing.
 
+Drag an edge or corner to resize the window. The controls scroll when they do not fit.
+
 Settings are stored in `${XDG_CONFIG_HOME:-~/.config}/cosmos-virtual-mic/profile.json`. The engine and frontend must come from the same release. Old multi-channel mixer profiles are not imported or truncated.
 
 ### COSMIC panel indicator

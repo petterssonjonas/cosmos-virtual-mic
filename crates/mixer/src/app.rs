@@ -152,14 +152,8 @@ impl cosmic::Application for Mixer {
             .main_window_id()
             .map(|id| app.set_window_title("Cosmos Virtual Mic".into(), id))
             .unwrap_or_else(Task::none);
-        // Settings::resizable(None) leaves iced's default enabled in this toolkit revision.
-        let fixed_size = app
-            .core
-            .main_window_id()
-            .map(|id| iced::window::set_resizable(id, false))
-            .unwrap_or_else(Task::none);
         let connect = app.schedule();
-        (app, Task::batch([title, fixed_size, connect]))
+        (app, Task::batch([title, connect]))
     }
     fn subscription(&self) -> iced::Subscription<Message> {
         iced::Subscription::batch([

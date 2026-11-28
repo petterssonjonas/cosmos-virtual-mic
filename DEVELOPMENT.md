@@ -122,7 +122,7 @@ This standalone harness proves native DSP behavior. The separate backend harness
 
 ## Cosmos Virtual Mic
 
-Cosmos Virtual Mic has one selected microphone, one effects chain, and one public virtual microphone. The gray channel-1 card is the entire visible window, not a card inside a toolkit shell. Mixer, routing, device-management, and panel-indicator interfaces are removed. The remote `full-mixer` branch preserves the previous full application at `7a5d2ad`. Continued development uses `development`; reviewed releases use `main`.
+Cosmos Virtual Mic has one selected microphone, one effects chain, and one public virtual microphone. The gray channel-1 card is the entire visible window, not a card inside a toolkit shell. The optional panel indicator controls the window separately. The remote `full-mixer` branch preserves the previous full application at `7a5d2ad`. Continued development uses `development`; reviewed releases use `main`.
 
 The workspace contains `cosmos-control` (toolkit-independent model and protocol), `cosmos-engine` (native audio engine), and `cosmos-virtual-mic` (libcosmic frontend). The engine package builds the `cosmos-virtual-mic-engine` executable.
 
@@ -146,9 +146,9 @@ Do not use an ordinary development launch for fault injection: without an explic
 
 ### Microphone window
 
-The card uses the original **286 × 760 logical-pixel** size. Start/Stop and Close are inside its top row. Drag the empty space between those buttons to move the window. There is no outer header bar, frosted wrapper, status area, or footer. Errors and save-recovery controls stay inside the card; audio controls and effect dialogs scroll when necessary.
+The card opens at **336 × 840 logical pixels**. Drag the empty space in the top row to move the window. Drag an edge or corner to resize it. There is no outer header bar, frosted wrapper, status area, or footer. Audio controls and effect dialogs scroll when they do not fit.
 
-The window is deliberately fixed-size. It sends equal Wayland minimum and maximum sizes, and disables resizing. COSMIC's [fixed-size window classification](https://github.com/pop-os/cosmic-comp/blob/9feaa865/src/shell/layout/mod.rs#L46-L54) uses these limits to select floating placement. No compositor configuration or desktop rule is changed. The actual limits and geometry were observed in a private Wayland trace; placement on the workstation's COSMIC session still needs the owner's check.
+The window has a minimum size of **286 × 360 logical pixels**. A generous **4096 × 4096** maximum prevents COSMIC from reducing the initial floating size to two thirds of the display area. The compositor can still reduce the size to fit the display or tile the window. The app does not change compositor settings.
 
 
 - Start the engine to load its settings. Audio controls are not shown before the first profile loads, so early edits cannot be replaced by that profile.

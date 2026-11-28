@@ -125,15 +125,15 @@ fn execute() -> Result<(), Box<dyn std::error::Error>> {
         format_args!("virtual microphone window starting"),
     );
     let settings = cosmic::app::Settings::default()
-        .size(cosmic::iced::Size::new(286.0, 760.0))
+        .size(cosmic::iced::Size::new(336.0, 840.0))
         .size_limits(
             cosmic::iced::Limits::NONE
                 .min_width(286.0)
-                .max_width(286.0)
-                .min_height(760.0)
-                .max_height(760.0),
+                .min_height(360.0)
+                // COSMIC caps the initial floating size at two thirds of the output without a maximum.
+                .max_width(4096.0)
+                .max_height(4096.0),
         )
-        .resizable(None)
         // libcosmic maps client decorations to no server-side decorations.
         .client_decorations(true)
         .transparent(false)

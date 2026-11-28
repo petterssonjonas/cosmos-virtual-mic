@@ -410,7 +410,7 @@ pub fn dialog(app: &Mixer) -> Option<Element<'_, Message>> {
             "Final changes are saved first, then this window exits. If saving fails or a name is invalid, the window stays open. The engine keeps running.",
         ),
     };
-    let mut controls = column::with_capacity(4).spacing(8);
+    let mut controls = column::with_capacity(5).spacing(8).push(text::body(body));
     for error in [
         app.error.as_deref(),
         app.control.error.as_deref(),
@@ -440,12 +440,12 @@ pub fn dialog(app: &Mixer) -> Option<Element<'_, Message>> {
     Some(
         widget::dialog()
             .title(title)
-            .body(body)
-            .control(widget::container(widget::scrollable(controls)).max_height(240))
+            .control(widget::scrollable(controls).height(Length::Fill))
             .primary_action(button::suggested("Confirm").on_press(Message::Confirm))
             .secondary_action(button::standard("Cancel").on_press(Message::ClosePopup))
             .width(Length::Fill)
-            .max_height(760)
+            .height(Length::Fill)
+            .max_height(360)
             .into(),
     )
 }
